@@ -1,5 +1,5 @@
 import random
-from flask import Flask
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -20,9 +20,14 @@ def play(user):
 
     return outcome, machine
 
-@app.route("/")
+@app.route("/", methods=["GET", "POST"])
 def home():
-    outcome, machine = play("rock")
-    return f"You: rock | Machine: {machine} | Result: {outcome}"
+    if request.method == "POST":
+        user = request.form.get("choice")
+        if user not in choices:
+            return "Invalid Choice"
+        outcome, machine = play(user)
+        return f"You: {user} | Machine: {machine} | Result: {outcome}"
+    return render_template("index.html")
 
 app.run(debug=True)
