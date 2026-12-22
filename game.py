@@ -27,7 +27,8 @@ def home():
         if user not in choices:
             return "Invalid Choice"
         outcome, machine = play(user)
-        return f"You: {user} | Machine: {machine} | Result: {outcome}"
+        return render_template("index.html", user=user, machine=machine, outcome=outcome)
     return render_template("index.html")
 
-app.run(debug=True)
+if __name__ == "__main__":
+    app.run(debug=True)
