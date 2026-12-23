@@ -11,10 +11,15 @@
         <button type="submit" name="choice" value="paper">Paper</button>
         <button type="submit" name="choice" value="scissor">Scissor</button>
     </form>
-    
+    {% if outcome %}
+
     <p> Result: {{outcome}}</p>
     <p> Your Choice: {{user}}</p>
     <p> Machine Choice: {{machine}}</p>
+    <p> Rounds Played: {{rounds}}</p>
+    <p> Wins: {{wins}}</p>
+
+    {% endif %}
 
 </body>
 </html>
