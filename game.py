@@ -1,5 +1,5 @@
 import random
-from flask import Flask, render_template, request, session
+from flask import Flask, render_template, request, session, redirect, url_for
 
 app = Flask(__name__)
 app.secret_key = "pabloescobar"
@@ -39,6 +39,11 @@ def home():
 
         return render_template("index.html", user=user, machine=machine, outcome=outcome, rounds=rounds, wins=wins)
     return render_template("index.html")
+
+@app.route("/reset", methods=["POST"])
+def reset():
+    session.clear()
+    return redirect(url_for("home"))
 
 if __name__ == "__main__":
     app.run(debug=True)

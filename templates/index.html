@@ -2,6 +2,7 @@
 <html>
 <head>
     <title>Rock Paper Scissor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stule.css')}}"
 </head>
 <body>
     <h1>Rock Paper Scissor</h1>
@@ -11,6 +12,11 @@
         <button type="submit" name="choice" value="paper">Paper</button>
         <button type="submit" name="choice" value="scissor">Scissor</button>
     </form>
+
+    <form action="/reset" method="post">
+        <button type="submit">Reset Score</button>
+    </form>
+
     {% if outcome %}
 
     <p> Result: {{outcome}}</p>
